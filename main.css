@@ -64,7 +64,8 @@
 
 *
 {
-    --osTextColor: rgb(214, 204, 194);
+    --transparent:   rgba(255, 255, 255, 0);
+    --osTextColor:   rgb(214, 204, 194);
     --thecoolPurple: rgb(192, 56, 192);
 
    /* user-select: none;*/
@@ -171,8 +172,7 @@ button
 
 .screenOverlayDiv
 {
-    --transparent:    rgba(255, 255, 255, 0);
-    --bkcolor:        rgb(102, 44, 44, .3);
+    --bkcolor: rgb(102, 44, 44, .3);
 
     animation: 3s infinite linear static-scroll;
 
@@ -444,4 +444,308 @@ button
 .tabtext.image
 {
     font-size: 100px;
+}
+
+/************************************************** flag02 **************************************************/
+
+@keyframes cred-div
+{
+    from
+    {left: -101.1%;}
+    to
+    {left: 0%;}
+}
+@keyframes cred-div-reverse
+{
+    from
+    {left: 0%;}
+    to
+    {left: -101.1%;}
+
+}
+.credDivf02
+{
+    position: relative;
+
+    background-color: rgba(43, 14, 43, 0.432);
+
+    --gradient-color: rgba(83, 22, 83, 0.363);
+
+    border: 5px solid rgb(143, 43, 146);
+    border-left: none;
+    border-right: none;
+
+    width: 300%;
+    height: 3vh;    
+}
+.credDivf02.top
+{
+    background-image: repeating-linear-gradient(
+    60deg,
+    var(--gradient-color) 0%,
+    var(--gradient-color) .5%,
+    var(--transparent) 0.51%,
+    var(--transparent) 1.2%
+    );
+
+    animation: cred-div 20s linear infinite;
+
+    left: -101.1%;
+    top: 0%;
+}
+.credDivf02.bottom
+{
+    background-image: repeating-linear-gradient(
+    120deg,
+    var(--gradient-color) 0%,
+    var(--gradient-color) .5%,
+    var(--transparent) 0.51%,
+    var(--transparent) 1.2%
+    );
+
+    left: -101.1%;
+    
+    animation: cred-div-reverse 20s linear infinite; 
+    
+    top: calc(100% - 7vh);   
+}
+
+.credentialDivf02
+{
+    position: relative;
+
+    background-color: rgb(177, 35, 35, 0);
+
+    width: 100%;
+    height: 34vh;
+
+    top: calc(50% - 17.1vh); /*yes the .1 is annoying but deal with it, it's the border i think*/
+}
+.credTextf2
+{
+    position: relative;
+
+    font-size: 1.5vw;
+
+    padding: 0px;
+    top: -40px;
+}
+.imgHolderf2
+{
+    position: relative;
+
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+
+    cursor: pointer;
+
+    border: 2px dashed var(--thecoolPurple);
+
+    width: 8rem;
+    height: 8rem;
+    
+    left: calc(50% - 4rem);
+    bottom: 35px;
+}
+@keyframes flashbang {
+    from
+    {
+        background-color: rgba(240, 248, 255, 0);
+    }
+    to
+    {
+        background-color: rgb(255, 219, 166);
+    }
+}
+.flashbangDiv
+{
+    position: absolute;
+
+    left: 0px;
+    top: -100%;
+
+    width: 900%;
+    height: 900%;
+
+    animation: flashbang 5s ease-in-out forwards;
+}
+.flashbangDiv.undo
+{
+    animation: flashbang 5s ease-in-out forwards reverse;
+}
+
+.popupHeader
+{
+    left: calc(95vw - 500px);
+    top: calc(90vh - 200px);
+
+    position: absolute;
+    cursor: grab;
+
+    background-color: rgb(134, 86, 179);
+
+    width: 500px;
+    height: 200px;
+}
+.imgBgf02
+{
+    position: absolute;
+
+    left: 0px;
+    top:  0px;
+
+    width:  3000px;
+    height: 100%;
+}
+@keyframes hoverItem {
+    from
+    {
+        border: 0px solid rgb(255, 255, 255, .7);
+
+        margin: 40px;
+        bottom: 0px;
+    }
+    to
+    {
+        border: 5px solid rgb(255, 130, 228, .7);
+        margin: 35px;
+        bottom: 5px;
+    }
+}
+@keyframes hoverItemReverse {
+    to
+    {
+        border: 0px solid rgb(255, 255, 255, .7);
+
+        margin: 40px;
+        bottom: 0px;
+    }
+    from
+    {
+        border: 5px solid rgb(255, 130, 228, .7);
+        margin: 35px;
+        bottom: 5px;
+    }
+}
+.theFileDivThing /*dear future me, yes you were on some crack sh-STATION*/
+{
+    position: relative;
+
+    border-radius: -1022%;
+
+    display: flex;    
+    justify-content: center;
+
+    cursor: pointer;
+
+    float: left;
+
+    height: 250px;
+    width: 200px;
+
+    margin: 40px;
+}
+.theFileDivThing:hover
+{
+    animation: hoverItem .2s ease-out forwards;
+}
+.theFileDivThing:not(hover)
+{
+    animation: hoverItemReverse .2s ease-in forwards;
+}
+.fileText
+{
+    position: absolute;
+    
+    color: rgb(255, 156, 156);
+
+    user-select: none;
+    pointer-events: none;
+
+    bottom: -10px;
+}
+.theCoolerDoc
+{
+    image-rendering: crisp-edges;
+
+    user-select: none;
+    pointer-events: none;
+
+    width: 200px;
+    height: 200px;
+}
+/* Draggable Div Time! */
+.draggableDivHeader
+{
+    position: absolute;
+
+    background-color: rgb(0, 0, 0);
+
+    border: 5px solid var(--thecoolPurple);
+
+    cursor: grab;
+
+    left: 300px;
+    top: 200px;
+
+    width: 26vw;
+    height: 3vh;
+}
+.draggableDivContents
+{
+    position: inherit;
+
+    background-color: rgb(156, 143, 143);
+
+    border: 5px solid var(--thecoolPurple);
+
+    /*accounts for border and header respectively*/
+    left: -5px;
+    top: 3vh;
+
+    width: 26vw; /* i just wanted to use inherit, i haven't used it in a while, piss off*/
+    height: 15vh;
+}
+
+/************************************************** flag02 (gt) *********************************************/
+.plrDiv
+{
+    position: absolute;
+
+    background-color: rgba(127, 255, 212, 0);
+
+    overflow: hidden;
+
+    width: 96px;
+    height: 128px;
+
+    left: 0px;
+    top: 0px;
+
+    /*z-index: 999;*/
+}
+.spriteSheetDiv
+{
+    position: absolute;
+
+    image-rendering: crisp-edges;
+    
+    width: 384px;
+    height: 512px;
+}
+.screenDiv.flag02
+{
+    background-color: rgb(75, 75, 75);
+}
+.interactable
+{
+    position: absolute;
+
+    background-color: rgb(255, 243, 131);
+
+    width: 20px;
+    height: 20px;
+
+    left: 800px;
+    top: 800px;
 }
