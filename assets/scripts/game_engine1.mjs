@@ -7,7 +7,7 @@ import * as intFunc from "/assets/scripts/InteractionFunctions.mjs";
 
 //this is a modulescript meant to handle things like player movement, element collision and the like
 
-
+//
 //simple print test
 
 //lorewise, none of the characters are alive right now and are just sprites
