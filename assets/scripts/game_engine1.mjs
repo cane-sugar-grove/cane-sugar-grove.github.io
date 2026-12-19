@@ -1,4 +1,4 @@
-
+import * as intFunc from "/assets/scripts/InteractionFunctions.mjs";
 
 //hello there my explainers and entertainers, welcome to game theory!
 //do you think charlie rolls around in his grave cause there's bones in there

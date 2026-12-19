@@ -1,5 +1,5 @@
 import * as ge from "/assets/scripts/game_engine1.mjs";
-import * as intFunc from "/assets/scripts/InteractionFunctions.mjs";
+
 
 document.addEventListener('DOMContentLoaded', function()
 {
